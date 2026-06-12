@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conexão Plena — Relacionamentos que realmente funcionam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0d0d0d; color: #fff; }
+
+    /* NAV */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2rem;
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+      background: rgba(13,13,13,0.97);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 17px; color: #e8c97a; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: color 0.2s; }
+    .nav-links a:hover { color: #e8c97a; }
+    .nav-cta {
+      background: #229ED9; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 8px 18px; border-radius: 6px; border: none; cursor: pointer;
+      letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; align-items: center; }
+    .hero-left { padding: 4rem 3rem 4rem 2.5rem; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(232,201,122,0.1); border: 0.5px solid rgba(232,201,122,0.3);
+      color: #e8c97a; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem;
+    }
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: #e8c97a; display:inline-block; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 1.2rem; }
+    .hero-title em { color: #e8c97a; font-style: italic; }
+    .hero-desc { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 2rem; max-width: 380px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 12px; align-items: center; }
+    .btn-primary {
+      background: #229ED9; color: #fff; border: none;
+      padding: 13px 26px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,0.6);
+      border: 0.5px solid rgba(255,255,255,0.2);
+      padding: 12px 22px; border-radius: 8px; font-size: 14px;
+      cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+    .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 0.5px solid rgba(255,255,255,0.08); }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 28px; color: #e8c97a; }
+    .stat-l { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* HERO RIGHT */
+    .hero-right { position: relative; height: 88vh; background: #111; overflow: hidden; }
+    .photo-main {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80');
+      background-size: cover; background-position: center top; filter: brightness(0.55);
+    }
+    .photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, #0d0d0d 0%, transparent 30%, transparent 70%, rgba(13,13,13,0.3) 100%);
+    }
+    .photo-card {
+      position: absolute; bottom: 2rem; right: 2rem; left: 2rem;
+      background: rgba(13,13,13,0.75); backdrop-filter: blur(12px);
+      border: 0.5px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 1.2rem 1.4rem;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .photo-card-icon { font-size: 28px; }
+    .photo-card-text strong { display: block; font-size: 14px; color: #fff; font-weight: 500; margin-bottom: 2px; }
+    .photo-card-text span { font-size: 12px; color: rgba(255,255,255,0.45); }
+    .photo-badge {
+      position: absolute; top: 2rem; right: 2rem;
+      background: #e8c97a; color: #0d0d0d; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 6px 14px; border-radius: 20px; text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    .section { padding: 5rem 2.5rem; }
+    .section-label { font-size: 11px; color: #e8c97a; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #fff; line-height: 1.2; margin-bottom: 3rem; max-width: 480px; }
+
+    /* CHAPTERS */
+    .chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; border: 0.5px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+    .chapter { background: #111; padding: 1.8rem 1.6rem; border-right: 0.5px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+    .chapter:last-child { border-right: none; }
+    .chapter:hover { background: #161616; }
+    .ch-num { font-family: 'Playfair Display', serif; font-size: 42px; color: rgba(232,201,122,0.15); font-weight: 700; margin-bottom: 0.8rem; line-height: 1; }
+    .ch-title { font-size: 15px; color: #fff; font-weight: 500; margin-bottom: 0.5rem; }
+    .ch-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+    .ch-tag { display: inline-block; margin-top: 1rem; font-size: 10px; background: rgba(232,201,122,0.1); color: #e8c97a; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* TESTIMONIALS */
+    .testimonial-section { padding: 5rem 2.5rem; border-top: 0.5px solid rgba(255,255,255,0.07); background: #0a0a0a; }
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+    .tcard { background: #111; border: 0.5px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; }
+    .stars { color: #e8c97a; font-size: 13px; margin-bottom: 0.8rem; }
+    .tcard-text { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+    .tcard-author { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+    .av1 { background: rgba(232,201,122,0.2); color: #e8c97a; }
+    .av2 { background: rgba(93,202,159,0.2); color: #5dca9f; }
+    .av3 { background: rgba(167,139,250,0.2); color: #a78bfa; }
+    .author-name { font-size: 13px; color: #fff; font-weight: 500; }
+    .author-role { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+    /* CHECKOUT */
+    .checkout-section { padding: 5rem 2.5rem; border-top: 0.5px solid rgba(255,255,255,0.07); background: #0d0d0d; }
+    .checkout-inner { max-width: 560px; margin: 0 auto; text-align: center; }
+    .checkout-box {
+      background: #111; border: 0.5px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 2.5rem 2rem; margin-top: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .checkout-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #229ED9, #1a7db5);
+      border-radius: 20px 20px 0 0;
+    }
+    .checkout-price { font-family: 'Playfair Display', serif; font-size: 54px; color: #fff; font-weight: 700; line-height: 1; margin-bottom: 0.3rem; }
+    .checkout-price sup { font-size: 22px; vertical-align: super; color: rgba(255,255,255,0.6); font-family: 'Inter', sans-serif; font-weight: 300; }
+    .checkout-period { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 1.8rem; }
+    .checkout-items { text-align: left; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 10px; }
+    .checkout-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.65); }
+    .check-icon {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(34,158,217,0.15); border: 0.5px solid rgba(34,158,217,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #229ED9; flex-shrink: 0;
+    }
+    .tg-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 16px;
+      background: #229ED9; color: #fff; font-size: 15px; font-weight: 700;
+      border: none; border-radius: 10px; cursor: pointer;
+      text-decoration: none; transition: opacity 0.2s; letter-spacing: 0.01em;
+    }
+    .tg-btn:hover { opacity: 0.88; }
+    .tg-note { margin-top: 1rem; font-size: 11px; color: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .powered-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34,158,217,0.08); border: 0.5px solid rgba(34,158,217,0.2);
+      color: rgba(34,158,217,0.8); font-size: 10px; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-top: 1.5rem;
+    }
+    .powered-badge span { opacity: 0.5; }
+
+    /* FOOTER */
+    .footer { padding: 1.5rem 2.5rem; border-top: 0.5px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; color: #e8c97a; }
+    .footer-note { font-size: 11px; color: rgba(255,255,255,0.2); }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .photo-overlay { background: linear-gradient(to top, #0d0d0d 0%, transparent 60%); }
+      .hero-left { padding: 2rem 1.5rem; }
+      .hero-title { font-size: 36px; }
+      .chapters { grid-template-columns: 1fr; }
+      .chapter { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+      .testimonials { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Conexão Plena</div>
+    <div class="nav-links">
+      <a href="#capitulos">Conteúdo</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#checkout">Comprar</a>
+    </div>
+    <a class="nav-cta" href="https://t.me/resgateadoisbot" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.159z"/></svg>
+      Comprar via Telegram
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span> Guia Definitivo · 2025</div>
+      <h1 class="hero-title">Relacionamentos que<br><em>realmente</em><br>funcionam</h1>
+      <p class="hero-desc">Um guia profundo e prático para entender as raízes dos seus conflitos, transformar padrões emocionais e construir vínculos mais saudáveis e duradouros.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="https://t.me/resgateadoisbot" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.159z"/></svg>
+          Quero meu eBook
+        </a>
+        <a class="btn-ghost" href="#checkout">Ver oferta →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">8+</div><div class="stat-l">Capítulos</div></div>
+        <div><div class="stat-n">3k</div><div class="stat-l">Leitores</div></div>
+        <div><div class="stat-n">4.9★</div><div class="stat-l">Avaliação</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="photo-main"></div>
+      <div class="photo-overlay"></div>
+      <div class="photo-badge">Novo · 2025</div>
+      <div class="photo-card">
+        <div class="photo-card-icon">💡</div>
+        <div class="photo-card-text">
+          <strong>Transformação real, não teoria</strong>
+          <span>Ferramentas práticas para aplicar hoje</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULOS -->
+  <section class="section" id="capitulos" style="border-top: 0.5px solid rgba(255,255,255,0.07);">
+    <div class="section-label">O que você vai aprender</div>
+    <h2 class="section-title">Cada capítulo é um passo rumo à cura</h2>
+    <div class="chapters">
+      <div class="chapter">
+        <div class="ch-num">01</div>
+        <div class="ch-title">Por que os conflitos se repetem</div>
+        <div class="ch-desc">Identifique os padrões inconscientes que sabotam seus relacionamentos sem você perceber.</div>
+        <div class="ch-tag">Autoconhecimento</div>
+      </div>
+      <div class="chapter">
+        <div class="ch-num">02</div>
+        <div class="ch-title">A arte de ser ouvido</div>
+        <div class="ch-desc">Técnicas reais de comunicação não violenta para expressar o que sente sem gerar defesa.</div>
+        <div class="ch-tag">Comunicação</div>
+      </div>
+      <div class="chapter">
+        <div class="ch-num">03</div>
+        <div class="ch-title">Feridas que moldam vínculos</div>
+        <div class="ch-desc">Como experiências passadas criam expectativas que destroem o presente.</div>
+        <div class="ch-tag">Cura emocional</div>
+      </div>
+      <div class="chapter">
+        <div class="ch-num">04</div>
+        <div class="ch-title">Limites com amor</div>
+        <div class="ch-desc">Dizer não sem culpa e criar espaço para relacionamentos mais honestos e saudáveis.</div>
+        <div class="ch-tag">Limites</div>
+      </div>
+      <div class="chapter">
+        <div class="ch-num">05</div>
+        <div class="ch-title">Reconexão após o conflito</div>
+        <div class="ch-desc">O passo a passo para reconstruir a confiança depois de crises e rupturas.</div>
+        <div class="ch-tag">Reconstrução</div>
+      </div>
+      <div class="chapter">
+        <div class="ch-num">06</div>
+        <div class="ch-title">Amor próprio como fundação</div>
+        <div class="ch-desc">Nenhum relacionamento saudável começa fora de você. Aprenda a ser seu próprio alicerce.</div>
+        <div class="ch-tag">Amor próprio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="testimonial-section" id="depoimentos">
+    <div class="section-label">Depoimentos</div>
+    <h2 class="section-title">O que os leitores dizem</h2>
+    <div class="testimonials">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tcard-text">"Finalmente entendi por que me perco nos meus relacionamentos. As ferramentas são simples e transformadoras."</p>
+        <div class="tcard-author">
+          <div class="avatar av1">AM</div>
+          <div><div class="author-name">Ana Martins</div><div class="author-role">Designer, SP</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tcard-text">"Depois de anos repetindo os mesmos erros, esse eBook me deu clareza e um caminho concreto para seguir."</p>
+        <div class="tcard-author">
+          <div class="avatar av2">RL</div>
+          <div><div class="author-name">Rafael Lima</div><div class="author-role">Empresário, RJ</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tcard-text">"Leitura que deveria ser obrigatória. Simples de ler, profundo na essência. Recomendo de coração."</p>
+        <div class="tcard-author">
+          <div class="avatar av3">CS</div>
+          <div><div class="author-name">Carla Souza</div><div class="author-role">Psicóloga, BH</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="checkout-section" id="checkout">
+    <div class="checkout-inner">
+      <div class="section-label" style="text-align:center">Checkout seguro</div>
+      <h2 class="section-title" style="text-align:center; margin: 0 auto; max-width:100%">Garanta seu acesso agora</h2>
+      <div class="checkout-box">
+        <div class="checkout-price"><sup>R$</sup>27</div>
+        <div class="checkout-period">pagamento único · acesso imediato</div>
+        <div class="checkout-items">
+          <div class="checkout-item"><div class="check-icon">✓</div> eBook completo em PDF (8 capítulos)</div>
+          <div class="checkout-item"><div class="check-icon">✓</div> Entrega instantânea via Telegram</div>
+          <div class="checkout-item"><div class="check-icon">✓</div> Pagamento via PIX automático</div>
+          <div class="checkout-item"><div class="check-icon">✓</div> Suporte direto no chat</div>
+          <div class="checkout-item"><div class="check-icon">✓</div> Garantia de 7 dias</div>
+        </div>
+        <a class="tg-btn" href="https://t.me/resgateadoisbot" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.159z"/></svg>
+          Comprar agora pelo Telegram
+        </a>
+        <div class="tg-note">🔒 Compra 100% segura · PIX processado pela SharkBot</div>
+        <div style="text-align:center">
+          <div class="powered-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.159z"/></svg>
+            <span>Powered by</span> SharkBot
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Conexão Plena</div>
+    <div class="footer-note">© 2025 · Todos os direitos reservados</div>
+  </footer>
+
+</body>
+</html>
